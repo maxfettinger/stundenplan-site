@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="hero">
+  {{ partial "sketch.html" . }}
+  <h1 class="wordmark">{{ site.Title }}</h1>
+  <div class="lead">{{ .Content }}</div>
+  {{ with site.Params.appStoreURL }}
+    <a class="button" href="{{ . }}">{{ i18n "appStore" }}</a>
+  {{ else }}
+    <p class="meta">{{ i18n "soon" }}</p>
+  {{ end }}
+</section>
+{{ end }}

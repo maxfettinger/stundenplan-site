@@ -1,0 +1,11 @@
+{{/* The app's bar (MASTER, "Bar"): 44 pt, a rule under it, items on the 16 pt margin. */}}
+<header class="bar">
+  <div class="bar-inner">
+    <a class="bar-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav class="bar-actions">
+      {{ range .Translations }}
+        <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

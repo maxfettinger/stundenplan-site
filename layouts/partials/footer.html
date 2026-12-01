@@ -1,0 +1,8 @@
+<footer class="footer">
+  <nav class="footer-links">
+    {{ range slice "support" "datenschutz" "impressum" }}
+      {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ end }}
+  </nav>
+  <p class="meta">{{ i18n "disclaimer" }} © {{ now.Year }} {{ site.Params.owner }}</p>
+</footer>

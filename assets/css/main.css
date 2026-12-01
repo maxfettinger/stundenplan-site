@@ -1,0 +1,209 @@
+/* The app's tokens (stundenplan/docs/design/MASTER.md), light and dark following the system. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans-Variable.ttf") format("truetype");
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playwrite AT";
+  src: url("../fonts/PlaywriteAT-Variable.ttf") format("truetype");
+  font-weight: 100 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fafaf9;
+  --paper-elevated: #fcfcfc;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --accent: #1d4ed8;
+  --accent-fill: #1d4ed8;
+  --today: #dc2626;
+  --grid-hour: rgb(59 130 246 / 25%);
+  --grid-half: rgb(59 130 246 / 15%);
+  --grid-column: rgb(59 130 246 / 25%);
+  --rule: var(--grid-hour);
+  --separator: var(--grid-half);
+
+  --blau-soft: #dbeafe; --blau-strong: #bfdbfe;
+  --gelb-soft: #fef9c3; --gelb-strong: #fef08a;
+  --tuerkis-soft: #ccfbf1; --tuerkis-strong: #99f6e4;
+  --violett-soft: #ede9fe; --violett-strong: #ddd6fe;
+  --orange-soft: #ffedd5; --orange-strong: #fed7aa;
+  --blau-soft-line: var(--ink); --blau-strong-line: var(--ink);
+  --gelb-soft-line: var(--ink); --gelb-strong-line: var(--ink);
+  --tuerkis-soft-line: var(--ink); --tuerkis-strong-line: var(--ink);
+  --violett-soft-line: var(--ink); --violett-strong-line: var(--ink);
+  --orange-soft-line: var(--ink); --orange-strong-line: var(--ink);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f0f11;
+    --paper-elevated: #161618;
+    --ink: #f4f4f5;
+    --ink-muted: #a1a1aa;
+    --accent: #3b82f6;
+    --accent-fill: #2563eb;
+    --today: #ef4444;
+    --grid-hour: rgb(244 244 245 / 20%);
+    --grid-half: rgb(244 244 245 / 10%);
+    --grid-column: rgb(244 244 245 / 20%);
+
+    --blau-soft: #172554; --blau-strong: #1e3a8a;
+    --gelb-soft: #422006; --gelb-strong: #713f12;
+    --tuerkis-soft: #042f2e; --tuerkis-strong: #134e4a;
+    --violett-soft: #2e1065; --violett-strong: #4c1d95;
+    --orange-soft: #431407; --orange-strong: #7c2d12;
+    --blau-soft-line: #1d4ed8; --blau-strong-line: #3b82f6;
+    --gelb-soft-line: #a16207; --gelb-strong-line: #eab308;
+    --tuerkis-soft-line: #0f766e; --tuerkis-strong-line: #14b8a6;
+    --violett-soft-line: #6d28d9; --violett-strong-line: #8b5cf6;
+    --orange-soft-line: #c2410c; --orange-strong-line: #f97316;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+
+.meta { font-size: 13px; color: var(--ink-muted); }
+
+/* Bar: 44 pt, a rule under it, its items on the 16 pt margin. */
+.bar { border-bottom: 1px solid var(--rule); }
+.bar-inner {
+  max-width: 40rem;
+  margin: 0 auto;
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bar-title { color: var(--ink); font-weight: 600; }
+.bar-actions { display: flex; gap: 16px; font-size: 15px; }
+
+/* Pages: the first text 24 pt under the rule. */
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.page h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+.page h1 + .meta { margin-top: 0; }
+.page h2 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 32px 0 8px;
+}
+.page h3 { font-size: 17px; font-weight: 600; margin: 24px 0 4px; }
+.page p, .page ul { margin: 0 0 12px; }
+.page ul { padding-left: 20px; }
+.page li { margin-bottom: 4px; }
+.page hr { border: 0; border-top: 1px solid var(--separator); margin: 32px 0; }
+
+/* Start page: the sketch, the wordmark, one line. */
+.hero {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  text-align: center;
+}
+.sketch {
+  max-width: 400px;
+  margin: 0 auto -48px;
+  perspective: 900px;
+}
+.sketch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotateX(38deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 60%, transparent 100%);
+}
+.sketch line { stroke-width: 1.2; }
+.sketch .g-hour { stroke: var(--grid-hour); }
+.sketch .g-half { stroke: var(--grid-half); }
+.sketch .g-col { stroke: var(--grid-column); }
+.sketch .b { stroke-width: 1.4; }
+.sketch .squiggle { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; opacity: 0.7; }
+.sketch .squiggle.thin { stroke-width: 1; opacity: 0.45; }
+.sketch .now { stroke: var(--today); stroke-width: 2.5; }
+.sketch .now-dot { fill: var(--today); }
+.sketch .blau.soft { fill: var(--blau-soft); stroke: var(--blau-soft-line); }
+.sketch .blau.strong { fill: var(--blau-strong); stroke: var(--blau-strong-line); }
+.sketch .gelb.soft { fill: var(--gelb-soft); stroke: var(--gelb-soft-line); }
+.sketch .gelb.strong { fill: var(--gelb-strong); stroke: var(--gelb-strong-line); }
+.sketch .tuerkis.soft { fill: var(--tuerkis-soft); stroke: var(--tuerkis-soft-line); }
+.sketch .tuerkis.strong { fill: var(--tuerkis-strong); stroke: var(--tuerkis-strong-line); }
+.sketch .violett.soft { fill: var(--violett-soft); stroke: var(--violett-soft-line); }
+.sketch .violett.strong { fill: var(--violett-strong); stroke: var(--violett-strong-line); }
+.sketch .orange.soft { fill: var(--orange-soft); stroke: var(--orange-soft-line); }
+.sketch .orange.strong { fill: var(--orange-strong); stroke: var(--orange-strong-line); }
+
+.wordmark {
+  font-family: "Playwrite AT", cursive;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+  position: relative;
+}
+.lead { max-width: 28rem; margin: 0 auto; }
+.lead p { margin: 0 0 12px; }
+
+/* The filled button: 44 pt, 2 pt corners, white on the accent. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 2px;
+  background: var(--accent-fill);
+  color: #fff;
+}
+.button:hover { text-decoration: none; }
+
+.footer {
+  max-width: 40rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+  border-top: 1px solid var(--separator);
+}
+.footer-links { display: flex; gap: 16px; font-size: 15px; }
+.footer .meta { margin: 8px 0 0; }

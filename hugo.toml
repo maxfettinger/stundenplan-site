@@ -1,0 +1,31 @@
+# Stundenplan's website: the support page, the privacy policy and the imprint the App Store asks for, in the app's
+# look (stundenplan/docs/design/MASTER.md). No theme; layouts/ and assets/css/main.css are all of it.
+baseURL = "https://stundenplan.maxfettinger.com/"
+title = "Stundenplan"
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+  # The operator, as the privacy policy and the imprint name them.
+  owner = "Maximilian Fettinger"
+  town = "Wien"
+  email = "stundenplan@maxfettinger.com"
+  # Set once the app is live; until then the start page says it's coming.
+  appStoreURL = ""
+
+[languages]
+  [languages.de]
+    label = "Deutsch"
+    weight = 1
+    locale = "de-AT"
+  [languages.en]
+    label = "English"
+    weight = 2
+    locale = "en-GB"
+    [languages.en.params]
+      town = "Vienna"
+
+[markup.goldmark.renderer]
+  unsafe = false
