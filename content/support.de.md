@@ -26,6 +26,10 @@ Die App ruft deinen Stundenplan direkt von deinem Gerät aus bei den Systemen de
 
 Bei Universitäten mit Anmeldung im Browser läuft deine Anmeldung nach einiger Zeit ab; wie lange sie gilt, hängt von deiner Universität ab. Die App erneuert sie nach Möglichkeit selbst. Gelingt das nicht, zeigt die Wochenansicht einen Hinweis mit dem Knopf „Anmelden“.
 
+### Was passiert mit meinen Daten bei einem Gerätewechsel?
+
+Deine eigenen Einträge kommen mit, wenn du das neue Gerät aus einem Backup wiederherstellst oder die Daten beim Einrichten vom alten Gerät überträgst. Bei deiner Universität meldest du dich danach einmal neu an, weil die App Anmeldungen nur auf dem jeweiligen Gerät speichert. Richtest du das neue Gerät ohne Backup ein oder löschst du die App, gehen deine eigenen Einträge verloren.
+
 ### Wie lösche ich meine Daten?
 
 Tippe in der App auf „Einstellungen → Alle Daten löschen“. Das entfernt deine Anmeldungen, deinen Stundenplan und alles, was du selbst eingetragen hast. „Abmelden“ entfernt nur die Anmeldungen; deine eigenen Einträge bleiben erhalten.

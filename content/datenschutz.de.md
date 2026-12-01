@@ -33,7 +33,7 @@ Ihre Universität verarbeitet Ihre Daten nach ihrer eigenen Datenschutzerklärun
 
 ## 4. Daten auf Ihrem Gerät
 
-Ihr Stundenplan und Ihre persönlichen Daten werden ausschließlich lokal auf Ihrem Gerät gespeichert und sind Teil seiner Datensicherung. Persönliche Daten sind Kurznamen, Farben, ausgeblendete Lehrveranstaltungen, Notizen, eigene Termine und die Einstellungen der App. Über „Einstellungen → Alle Daten löschen“ oder durch Löschen der App werden sie entfernt.
+Ihr Stundenplan und Ihre persönlichen Daten werden ausschließlich lokal auf Ihrem Gerät gespeichert und sind Teil seines Backups. Persönliche Daten sind Kurznamen, Farben, ausgeblendete Lehrveranstaltungen, Notizen, eigene Termine und die Einstellungen der App. Über „Einstellungen → Alle Daten löschen“ oder durch Löschen der App werden sie entfernt.
 
 ## 5. Kontaktaufnahme und Fehlerberichte
 

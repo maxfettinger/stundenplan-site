@@ -26,6 +26,10 @@ The app retrieves your timetable from your university's systems directly from yo
 
 At universities that use a sign-in in the browser, your sign-in expires after a while; how long it lasts depends on your university. The app renews it by itself where it can. Where it can't, a note in the weekly view offers a “Sign in” button.
 
+### What happens to my data when I change devices?
+
+Your own entries come with you if you restore the new device from a backup or transfer your data from the old device while setting it up. You then sign in to your university once more, because the app keeps sign-ins only on the device they were made on. If you set up the new device without a backup or delete the app, your own entries are lost.
+
 ### How do I delete my data?
 
 In the app, tap “Settings → Delete all data”. This removes your sign-ins, your timetable and everything you have entered yourself. “Sign out” removes only the sign-ins; your own entries are kept.
