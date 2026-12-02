@@ -39,7 +39,7 @@ Ihr Stundenplan und Ihre persönlichen Daten werden ausschließlich lokal auf Ih
 
 Wenn Sie uns per E-Mail schreiben, etwa über „Einstellungen → Fehler melden“ in der App, verarbeiten wir Ihre Nachricht. Sie sehen den technischen Bericht vor dem Absenden und können ihn ändern.
 
-- **Verarbeitete Daten:** Ihre E-Mail-Adresse, Ihre Nachricht und gegebenenfalls der technische Bericht. Dieser enthält die Versionen der App und des Betriebssystems, das Gerätemodell, die verbundenen Universitäten und das Ergebnis der letzten Synchronisierungen. Passwörter, Cookies und Lehrveranstaltungen enthält er nicht.
+- **Verarbeitete Daten:** Ihre E-Mail-Adresse, Ihre Nachricht und gegebenenfalls der technische Bericht. Dieser enthält die Versionen der App und des Betriebssystems, die Sprache der App, die verbundenen Universitäten und das Ergebnis der letzten Synchronisierungen. Passwörter, Cookies und Lehrveranstaltungen enthält er nicht.
 - **Zweck:** Beantwortung Ihrer Anfrage und Behebung von Fehlern.
 - **Rechtsgrundlage:** Art. 6 Abs. 1 lit. b DSGVO sowie unser berechtigtes Interesse an einer fehlerfreien App (Art. 6 Abs. 1 lit. f DSGVO).
 - **Empfänger der Daten:** Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland, als Anbieter unseres E-Mail-Postfachs (iCloud).

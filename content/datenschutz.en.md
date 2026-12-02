@@ -40,7 +40,7 @@ Your timetable and your personal data are stored only on your device and are inc
 
 If you email us, for example through “Settings → Report a problem” in the app, we process your message. You can see and edit the technical report before sending it.
 
-- **Data processed:** your email address, your message and, where included, the technical report. The report contains the versions of the app and the operating system, the device model, the linked universities and the outcome of the most recent syncs. It contains no passwords, cookies or courses.
+- **Data processed:** your email address, your message and, where included, the technical report. The report contains the versions of the app and the operating system, the app's language, the linked universities and the outcome of the most recent syncs. It contains no passwords, cookies or courses.
 - **Purpose:** answering your enquiry and fixing problems.
 - **Legal basis:** Art. 6(1)(b) GDPR and our legitimate interest in an app that works correctly (Art. 6(1)(f) GDPR).
 - **Recipients of the data:** Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Ireland, as the provider of our mailbox (iCloud).
