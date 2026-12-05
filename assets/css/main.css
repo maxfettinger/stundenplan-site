@@ -2,13 +2,15 @@
 
 @font-face {
   font-family: "IBM Plex Sans";
-  src: url("../fonts/IBMPlexSans-Variable.ttf") format("truetype");
+  src: url("../fonts/IBMPlexSans-Variable.woff2") format("woff2"),
+    url("../fonts/IBMPlexSans-Variable.ttf") format("truetype");
   font-weight: 100 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Playwrite AT";
-  src: url("../fonts/PlaywriteAT-Variable.ttf") format("truetype");
+  src: url("../fonts/PlaywriteAT-Variable.woff2") format("woff2"),
+    url("../fonts/PlaywriteAT-Variable.ttf") format("truetype");
   font-weight: 100 400;
   font-display: swap;
 }
@@ -81,6 +83,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -111,7 +114,11 @@ a:hover { text-decoration: underline; }
   max-width: 40rem;
   margin: 0 auto;
   padding: 24px 16px 48px;
+  overflow-wrap: anywhere;
 }
+/* Links in running text are underlined, so they don't rely on colour alone (WCAG 1.4.1). */
+.page a { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+.page a:hover { text-decoration-thickness: 2px; }
 .page h1 {
   font-size: 28px;
   font-weight: 700;
@@ -197,6 +204,8 @@ a:hover { text-decoration: underline; }
   color: #fff;
 }
 .button:hover { text-decoration: none; }
+.badge { display: inline-block; }
+.badge img { display: block; height: 40px; width: auto; }
 
 .footer {
   max-width: 40rem;

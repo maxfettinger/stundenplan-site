@@ -4,7 +4,13 @@
   <h1 class="wordmark">{{ site.Title }}</h1>
   <div class="lead">{{ .Content }}</div>
   {{ with site.Params.appStoreURL }}
-    <a class="button" href="{{ . }}">{{ i18n "appStore" }}</a>
+    {{/* Apple's badge artwork, when it lies in static/badges/ (README); else the plain button. */}}
+    {{ $badge := printf "badges/app-store-%s.svg" site.Language.Lang }}
+    {{ if fileExists (printf "static/%s" $badge) }}
+      <a class="badge" href="{{ . }}"><img src="{{ $badge | relURL }}" alt="{{ i18n "appStore" }}" height="40"></a>
+    {{ else }}
+      <a class="button" href="{{ . }}">{{ i18n "appStore" }}</a>
+    {{ end }}
   {{ else }}
     <p class="meta">{{ i18n "soon" }}</p>
   {{ end }}

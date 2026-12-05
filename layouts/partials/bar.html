@@ -2,7 +2,7 @@
 <header class="bar">
   <div class="bar-inner">
     <a class="bar-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-    <nav class="bar-actions">
+    <nav class="bar-actions" aria-label="{{ i18n "languageNav" }}">
       {{ range .Translations }}
         <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
       {{ end }}

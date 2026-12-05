@@ -1,5 +1,5 @@
 <footer class="footer">
-  <nav class="footer-links">
+  <nav class="footer-links" aria-label="{{ i18n "pagesNav" }}">
     {{ range slice "support" "datenschutz" "impressum" }}
       {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
     {{ end }}

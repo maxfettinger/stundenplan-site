@@ -1,13 +1,14 @@
 ---
 title: "Imprint"
 slug: "imprint"
+description: "Disclosure pursuant to § 25 of the Austrian Media Act for the Stundenplan app and this website."
 ---
 ## Disclosure pursuant to § 25 of the Austrian Media Act
 
 **Media owner:** {{< owner >}}, {{< town >}}, Austria\
 **Email:** [{{< email >}}](mailto:{{< email >}})
 
-**Purpose:** information about the app Stundenplan.
+**Purpose:** information about the Stundenplan app.
 
 ## Note
 

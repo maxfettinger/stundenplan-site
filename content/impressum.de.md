@@ -1,5 +1,6 @@
 ---
 title: "Impressum"
+description: "Offenlegung gemäß § 25 Mediengesetz für die App Stundenplan und diese Website."
 ---
 ## Offenlegung gemäß § 25 Mediengesetz
 

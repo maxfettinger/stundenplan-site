@@ -3,14 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}, {{ site.Title }}{{ end }}</title>
+  {{- $title := cond .IsHome site.Title (printf "%s, %s" .Title site.Title) }}
+  {{- if eq .Kind "404" }}{{ $title = printf "%s, %s" (i18n "notFound") site.Title }}{{ end }}
+  <title>{{ $title }}</title>
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+  {{- if eq .Kind "404" }}
+  <meta name="robots" content="noindex">
+  {{- else }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{ end }}
+  {{- /* x-default is the German page: translations come sorted by language weight, German first. */}}
+  {{- with index .AllTranslations 0 }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $title }}">
+  {{ with .Description }}<meta property="og:description" content="{{ . }}">{{ end }}
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+  {{ range .Translations }}<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+  {{ end }}
+  <meta property="og:image" content="{{ "apple-touch-icon.png" | absURL }}">
+  <meta name="twitter:card" content="summary">
+  {{- end }}
+  {{- with site.Params.appStoreURL }}{{ with findRESubmatch `/id(\d+)` . 1 }}
+  <meta name="apple-itunes-app" content="app-id={{ index (index . 0) 1 }}">
+  {{- end }}{{ end }}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)">
-  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
-  {{ end }}
-  <link rel="preload" href="{{ "fonts/IBMPlexSans-Variable.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{{ "fonts/IBMPlexSans-Variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">

@@ -12,7 +12,9 @@ enableRobotsTXT = true
   owner = "Maximilian Fettinger"
   town = "Wien"
   email = "stundenplan@maxfettinger.com"
-  # Set once the app is live; until then the start page says it's coming.
+  # The app's App Store address, https://apps.apple.com/app/id<number>, without a country path. Empty until the app
+  # is live, and the start page says it's coming. Once set, the start page links to it (with Apple's badge from
+  # static/badges/ when it lies there) and every page carries the Smart App Banner with the number as app-id.
   appStoreURL = ""
 
 [languages]

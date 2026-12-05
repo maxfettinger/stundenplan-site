@@ -1,0 +1,14 @@
+{{/* GitHub Pages serves /404.html for every missing address, so the page speaks both languages. */}}
+{{ define "main" }}
+<article class="page">
+  <section lang="de-AT">
+    <h1>Seite nicht gefunden</h1>
+    <p>Unter dieser Adresse gibt es keine Seite. Weiter geht es zur <a href="{{ "/" | relURL }}">Startseite</a> oder zum <a href="{{ "/support/" | relURL }}">Support</a>.</p>
+  </section>
+  <hr>
+  <section lang="en-GB">
+    <h1>Page not found</h1>
+    <p>There is no page at this address. Go to the <a href="{{ "/en/" | relURL }}">home page</a> or to <a href="{{ "/en/support/" | relURL }}">Support</a>.</p>
+  </section>
+</article>
+{{ end }}
