@@ -21,7 +21,7 @@ No. Stundenplan is an independent project and not an official service of the sup
 
 ### How does the app access my timetable?
 
-The app retrieves your timetable from your university's systems directly from your device, just as you would in a browser. For this, you sign in once with your university account. Your password is sent only to your university's sign-in service, never to us. Our server turns the university's responses into your timetable and stores none of them. The [privacy policy]({{< ref "datenschutz" >}}) has the details.
+The app retrieves your timetable from your university's systems directly from your device, just as you would in a browser. For this, you sign in once with your university account. Your password is sent only to your university's sign-in service, never to us. Our server turns the university's responses into your timetable and stores none of them. [How it works]({{< ref "funktionsweise" >}}) and the [privacy policy]({{< ref "datenschutz" >}}) have the details.
 
 ### When does the app sync?
 

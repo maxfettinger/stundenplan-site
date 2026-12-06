@@ -21,7 +21,7 @@ Nein. Stundenplan ist ein eigenständiges Projekt und kein offizielles Angebot d
 
 ### Wie greift die App auf meinen Stundenplan zu?
 
-Die App ruft deinen Stundenplan direkt von deinem Gerät aus bei den Systemen deiner Universität ab, so wie du es im Browser tun würdest. Dafür meldest du dich einmal mit deinem Universitätskonto an. Dein Passwort wird ausschließlich an das Anmeldesystem deiner Universität übermittelt, niemals an uns. Aus den Antworten der Universität erstellt unser Server deinen Stundenplan und speichert davon nichts. Mehr dazu steht in der [Datenschutzerklärung]({{< ref "datenschutz" >}}).
+Die App ruft deinen Stundenplan direkt von deinem Gerät aus bei den Systemen deiner Universität ab, so wie du es im Browser tun würdest. Dafür meldest du dich einmal mit deinem Universitätskonto an. Dein Passwort wird ausschließlich an das Anmeldesystem deiner Universität übermittelt, niemals an uns. Aus den Antworten der Universität erstellt unser Server deinen Stundenplan und speichert davon nichts. Mehr dazu steht unter [Funktionsweise]({{< ref "funktionsweise" >}}) und in der [Datenschutzerklärung]({{< ref "datenschutz" >}}).
 
 ### Wann synchronisiert die App?
 

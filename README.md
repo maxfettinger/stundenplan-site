@@ -1,6 +1,6 @@
 # stundenplan.maxfettinger.com
 
-The website of the iPhone app Stundenplan: the start page, Support, Datenschutz (privacy policy) and Impressum, in German and English. These are the support and privacy addresses App Store Connect asks for.
+The website of the iPhone app Stundenplan: the start page, Funktionsweise (how the app works), Support, Datenschutz (privacy policy) and Impressum, in German and English. These are the support and privacy addresses App Store Connect asks for.
 
 Plain Hugo, no theme: `layouts/` and `assets/css/main.css`, in the app's look (the app's `docs/design/MASTER.md`). The texts follow the app repo's writing-style skill (`.claude/skills/writing-style/`), and the app repo is the source of truth for what the app does.
 
@@ -26,12 +26,14 @@ The `params` in `hugo.toml`:
 | Param | What |
 |---|---|
 | `owner`, `town`, `email` | the operator, as the privacy policy, the imprint and Support name them; `town` has an English value under `languages.en.params` |
-| `appStoreURL` | the app's App Store address, `https://apps.apple.com/app/id<number>` without a country path; empty until the app is live |
+| `appStoreURL` | the app's App Store address, `https://apps.apple.com/app/id<number>` without a country path; live since 6 December 2026 as `id6843635218` |
 
-While `appStoreURL` is empty, the start page says the app is coming soon. Once it is set:
+When `appStoreURL` is set:
 
 - the start page links to it. If Apple's badge artwork lies in `static/badges/app-store-de.svg` and `static/badges/app-store-en.svg`, the link shows the badge for the page's language; otherwise it is a plain button. Download the badges from Apple's marketing resources for App Store apps and use them unchanged, as Apple's guidelines require.
 - every page carries the Smart App Banner, `<meta name="apple-itunes-app" content="app-id=<number>">`, with the number taken from the address.
+
+While it is empty, the start page says the app is coming soon instead.
 
 Every page sets `description` in its front matter. The head builds the meta description, Open Graph tags, the canonical link and the `hreflang` links from it, with the German page as `x-default`. `robots.txt` comes from `layouts/robots.txt` and names the sitemap.
 
