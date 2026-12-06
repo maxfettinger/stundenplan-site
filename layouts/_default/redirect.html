@@ -1,0 +1,34 @@
+{{- /* The short link to share (/app/, /en/app/): a page of its own, without baseof, whose link preview shows the
+banner and which forwards to the App Store when opened. GitHub Pages can't redirect over HTTP, and preview fetchers
+don't run scripts, so they read this page's tags while a browser moves on at once. */ -}}
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ i18n "appTitle" }}</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="{{ .Description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ i18n "appTitle" }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+  {{ partial "og-image.html" . }}
+  <meta name="color-scheme" content="light dark">
+  {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  {{ with site.Params.appStoreURL }}<script>location.replace({{ . }});</script>{{ end }}
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1 class="wordmark">{{ site.Title }}</h1>
+      <a class="button" href="{{ or site.Params.appStoreURL site.Home.RelPermalink }}">{{ i18n "appContinue" }}</a>
+    </section>
+  </main>
+</body>
+</html>

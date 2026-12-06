@@ -23,8 +23,7 @@
   <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
   {{ range .Translations }}<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
   {{ end }}
-  <meta property="og:image" content="{{ "apple-touch-icon.png" | absURL }}">
-  <meta name="twitter:card" content="summary">
+  {{- partial "og-image.html" . }}
   {{- end }}
   {{- with site.Params.appStoreURL }}{{ with findRESubmatch `/id(\d+)` . 1 }}
   <meta name="apple-itunes-app" content="app-id={{ index (index . 0) 1 }}">

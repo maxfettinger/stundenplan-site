@@ -37,6 +37,21 @@ While it is empty, the start page says the app is coming soon instead.
 
 Every page sets `description` in its front matter. The head builds the meta description, Open Graph tags, the canonical link and the `hreflang` links from it, with the German page as `x-default`. `robots.txt` comes from `layouts/robots.txt` and names the sitemap.
 
+## Link previews
+
+Every page offers `static/og-image.jpg` as its link preview, with the large card (`layouts/partials/og-image.html`). It is the App Store's product page header (`docs/release/header.png` in the app repo) cropped in the middle to 1200 x 630 and saved as a JPEG of about 80 KB, since WhatsApp leaves out large images. Make it again when the header changes:
+
+```bash
+uv run --no-project --with pillow python -c "
+from PIL import Image
+src = Image.open('../stundenplan/docs/release/header.png').convert('RGB')
+w, h = src.size; cw = round(h * 1200 / 630); left = (w - cw) // 2
+src.crop((left, 0, left + cw, h)).resize((1200, 630), Image.LANCZOS).save(
+    'static/og-image.jpg', quality=85, optimize=True, progressive=True)"
+```
+
+A link to the App Store itself always previews as Apple's icon card. To share the app with the banner, share `https://stundenplan.maxfettinger.com/app/` (or `/en/app/`): a page of its own (`layouts/_default/redirect.html`, `content/app.*.md`) that carries the preview tags and forwards to `appStoreURL` with a script, since GitHub Pages can't redirect over HTTP and preview fetchers don't run scripts. It is left out of the sitemap and marked `noindex`.
+
 ## Fonts and icons
 
 The fonts in `static/fonts/` are the app's, under the SIL Open Font License (the licences lie beside them). The `.woff2` files are the `.ttf` files repackaged without any other change, and the stylesheet names the `.ttf` as a fallback. Make them again when a font changes:
@@ -49,7 +64,7 @@ for n in ['IBMPlexSans-Variable', 'PlaywriteAT-Variable']:
     f = TTFont(n + '.ttf'); f.flavor = 'woff2'; f.save(n + '.woff2')"
 ```
 
-The favicons (`static/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`) are the app's light icon, exported from the app's Icon Composer document (`app/ios/Runner/AppIcon.icon`) with Icon Composer's `ictool` (`--export-image --platform iOS --rendition Default --width 1024 --height 1024 --scale 1`) and scaled down. The touch icon lies on the paper colour `#fafaf9`, since iOS shows transparency as black, and it is also the Open Graph image. `static/favicon.ico` holds the 32 px icon at 16 and 32 px for browsers that ask for `/favicon.ico`:
+The favicons (`static/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`) are the app's light icon, exported from the app's Icon Composer document (`app/ios/Runner/AppIcon.icon`) with Icon Composer's `ictool` (`--export-image --platform iOS --rendition Default --width 1024 --height 1024 --scale 1`) and scaled down. The touch icon lies on the paper colour `#fafaf9`, since iOS shows transparency as black. `static/favicon.ico` holds the 32 px icon at 16 and 32 px for browsers that ask for `/favicon.ico`:
 
 ```bash
 cd static
